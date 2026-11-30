@@ -1,0 +1,47 @@
+Tune lightgbm trên cpu: 30 trial, 2 fold, 699960 dòng
+[  0] auc=0.94837 trees=492 best=0.94837 (29s) *best*
+[  1] auc=0.94781 trees=380 best=0.94837 (59s)
+[  2] auc=0.94630 trees=187 best=0.94837 (92s)
+[  3] auc=0.94847 trees=755 best=0.94847 (132s) *best*
+[  4] auc=0.94830 trees=513 best=0.94847 (161s)
+[  5] pruned
+[  6] pruned
+[  7] auc=0.94836 trees=983 best=0.94847 (234s)
+[  8] pruned
+[  9] pruned
+[ 10] pruned
+[ 11] pruned
+[ 12] auc=0.94888 trees=1274 best=0.94888 (357s) *best*
+[ 13] pruned
+[ 14] pruned
+[ 15] pruned
+[ 16] auc=0.94864 trees=1251 best=0.94888 (453s)
+[ 17] auc=0.94862 trees=1098 best=0.94888 (498s)
+[ 18] pruned
+[ 19] auc=0.94846 trees=910 best=0.94888 (554s)
+[ 20] pruned
+[ 21] auc=0.94868 trees=1320 best=0.94888 (643s)
+[ 22] pruned
+[ 23] auc=0.94851 trees=1006 best=0.94888 (699s)
+[ 24] auc=0.94860 trees=1050 best=0.94888 (737s)
+[ 25] auc=0.94875 trees=1216 best=0.94888 (783s)
+[ 26] auc=0.94857 trees=941 best=0.94888 (821s)
+[ 27] auc=0.94855 trees=1449 best=0.94888 (871s)
+[ 28] pruned
+[ 29] auc=0.94872 trees=1349 best=0.94888 (941s)
+
+=== Kết quả ===
+Config hiện tại (trial 0): AUC 0.94837
+Tốt nhất (trial 12):   AUC 0.94888
+Số cây trung bình: 1274
+Tham số thay đổi so với config.py:
+  num_leaves: 15 -> 7
+  min_child_samples: 600 -> 85
+  colsample_bytree: 0.3 -> 0.2206
+  subsample: 0.8 -> 0.9325
+  reg_lambda: 5.0 -> 2.703
+  reg_alpha: (mặc định) -> 0.008833
+  scale_pos_weight: 1.0 -> 2.933
+
+Đã lưu outputs\tune_lightgbm_te.json và outputs\tune_lightgbm_te_trials.csv
+Cập nhật config.py bằng best_params trong file JSON nếu AUC tốt hơn rõ rệt.

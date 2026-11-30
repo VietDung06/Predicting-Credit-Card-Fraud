@@ -1,0 +1,10 @@
+[lightgbm] 699960 dòng, 5 fold x 1 seed, count_encoding=False, target_encoding=True, te_extended=True, full_refit=False
+Seed 42 fold 1/5 ROC AUC: 0.946862 trees=1041 (58s)
+Seed 42 fold 2/5 ROC AUC: 0.950204 trees=1895 (142s)
+Seed 42 fold 3/5 ROC AUC: 0.953082 trees=637 (179s)
+Seed 42 fold 4/5 ROC AUC: 0.948409 trees=908 (208s)
+Seed 42 fold 5/5 ROC AUC: 0.942713 trees=1129 (237s)
+Seed 42 OOF ROC AUC: 0.948176
+[lightgbm] OOF ROC AUC (trung bình 1 seed): 0.948176
+Saved models to C:\Users\ADMIN\AppData\Local\Temp\claude\98c622b9b4c3f9bd\40290b31-9a85-40de-a7ae-a837bc938900\scratchpad\ab\lgbm_ext.pkl
+Saved submission to C:\Users\ADMIN\AppData\Local\Temp\claude\98c622b9b4c3f9bd\40290b31-9a85-40de-a7ae-a837bc938900\scratchpad\ab\sub_lgbm_ext.csv

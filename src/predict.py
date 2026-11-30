@@ -7,7 +7,7 @@ import joblib
 import pandas as pd
 
 from .config import ID_COLUMN, MODEL_FILE
-from .features import create_features
+from .features import add_count_features, create_features
 
 
 def load_artifact(model_path: Union[str, Path] = MODEL_FILE) -> dict:
@@ -21,11 +21,12 @@ def predict_fraud(
     data: Union[pd.DataFrame, dict],
     model_path: Union[str, Path] = MODEL_FILE,
 ) -> list[float]:
-    """Return ensemble fraud probabilities for one transaction or a batch."""
     frame = pd.DataFrame([data]) if isinstance(data, dict) else data.copy()
     artifact = load_artifact(model_path)
 
     frame = create_features(frame)
+    if artifact.get("count_maps"):
+        frame = add_count_features(frame, artifact["count_maps"])
     feature_columns = artifact["feature_columns"]
     missing_features = [column for column in feature_columns if column not in frame.columns]
     if missing_features:

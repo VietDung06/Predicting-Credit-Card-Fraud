@@ -1,0 +1,31 @@
+lgbm_te_tuned_s3             OOF AUC 0.949216
+xgb_te_s3                    OOF AUC 0.949057
+lgbm_te_s3                   OOF AUC 0.948996
+cb_te_s3                     OOF AUC 0.948611
+xgb_fe                       OOF AUC 0.948533
+logreg_te_s3                 OOF AUC 0.947435
+xgb_tuned                    OOF AUC 0.947413
+lgbm_tuned                   OOF AUC 0.947136
+cb_tuned                     OOF AUC 0.946247
+Model tốt nhất lgbm_te_tuned_s3: AUC trung bình 5 fold cấp 2 = 0.949232
+
+[logreg stack] CV AUC 0.949332 (+0.000100 so với model tốt nhất) (6s)
+  hệ số (trên logit đã chuẩn hoá): {'xgb_te_s3': 0.2916, 'lgbm_te_tuned_s3': 0.343, 'cb_te_s3': 0.4826, 'logreg_te_s3': 0.2775, 'lgbm_te_s3': 0.3949, 'xgb_fe': 0.3479, 'xgb_tuned': 0.0451, 'lgbm_tuned': 0.0352, 'cb_tuned': -0.0734}
+
+[hill climbing] CV AUC 0.949337 (+0.000105 so với model tốt nhất) (1359s)
+  fit trên toàn bộ OOF:
+  khởi đầu: lgbm_te_tuned_s3 AUC 0.949216
+  bước 1: cb_te_s3 w=+0.25 -> AUC 0.949288
+  bước 2: xgb_fe w=+0.15 -> AUC 0.949318
+  bước 3: logreg_te_s3 w=+0.10 -> AUC 0.949337
+  bước 4: xgb_tuned w=+0.05 -> AUC 0.949348
+  bước 5: cb_tuned w=-0.05 -> AUC 0.949360
+  bước 6: xgb_tuned w=+0.05 -> AUC 0.949365
+  bước 7: cb_tuned w=-0.05 -> AUC 0.949372
+  bước 8: cb_te_s3 w=+0.05 -> AUC 0.949374
+  bước 9: xgb_tuned w=+0.05 -> AUC 0.949376
+  bước 10: cb_tuned w=-0.05 -> AUC 0.949380
+  trọng số: {'lgbm_te_tuned_s3': 0.541, 'cb_te_s3': 0.2302, 'logreg_te_s3': 0.0943, 'xgb_fe': 0.1273, 'xgb_tuned': 0.1519, 'cb_tuned': -0.1446} (in-sample AUC 0.949380)
+Saved logreg submission to outputs\submission_stack9_logreg.csv
+Saved hill submission to outputs\submission_stack9_hill.csv
+Saved metrics to outputs\submission_stack9_metrics.json

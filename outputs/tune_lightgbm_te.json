@@ -1,0 +1,27 @@
+{
+  "model_type": "lightgbm",
+  "device": "cpu",
+  "eval_folds": 2,
+  "n_samples": 699960,
+  "baseline_auc": 0.9483690342437829,
+  "best_auc": 0.9488796255348861,
+  "best_trial": 12,
+  "best_iteration": 1274,
+  "best_params": {
+    "n_estimators": 5000,
+    "learning_rate": 0.05,
+    "num_leaves": 7,
+    "max_depth": -1,
+    "subsample": 0.9324831861301602,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.2206196043189365,
+    "min_child_samples": 85,
+    "reg_lambda": 2.7027287963183952,
+    "scale_pos_weight": 2.932830162064581,
+    "metric": "auc",
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbose": -1,
+    "reg_alpha": 0.008833154125726729
+  }
+}

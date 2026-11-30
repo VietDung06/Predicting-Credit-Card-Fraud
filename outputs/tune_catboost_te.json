@@ -1,0 +1,25 @@
+{
+  "model_type": "catboost",
+  "device": "gpu",
+  "eval_folds": 1,
+  "target_encoding": true,
+  "te_extended": false,
+  "n_samples": 699960,
+  "baseline_auc": 0.9464142144848208,
+  "best_auc": 0.9464142144848208,
+  "best_trial": 0,
+  "best_iteration": 3558,
+  "best_params": {
+    "iterations": 8000,
+    "learning_rate": 0.05,
+    "depth": 3,
+    "l2_leaf_reg": 10.0,
+    "border_count": 254,
+    "eval_metric": "AUC",
+    "random_seed": 42,
+    "thread_count": -1,
+    "verbose": false,
+    "allow_writing_files": false,
+    "random_strength": 1.0
+  }
+}

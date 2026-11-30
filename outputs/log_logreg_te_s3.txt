@@ -1,0 +1,25 @@
+[logreg] 699960 dòng, 5 fold x 3 seed, count_encoding=False, target_encoding=True, full_refit=True
+Seed 42 fold 1/5 ROC AUC: 0.946183 trees=None (32s)
+Seed 42 fold 2/5 ROC AUC: 0.948934 trees=None (76s)
+Seed 42 fold 3/5 ROC AUC: 0.951594 trees=None (115s)
+Seed 42 fold 4/5 ROC AUC: 0.947249 trees=None (146s)
+Seed 42 fold 5/5 ROC AUC: 0.941691 trees=None (182s)
+Seed 42 OOF ROC AUC: 0.947112
+Seed 43 fold 1/5 ROC AUC: 0.949974 trees=None (222s)
+Seed 43 fold 2/5 ROC AUC: 0.946354 trees=None (253s)
+Seed 43 fold 3/5 ROC AUC: 0.945691 trees=None (288s)
+Seed 43 fold 4/5 ROC AUC: 0.948771 trees=None (326s)
+Seed 43 fold 5/5 ROC AUC: 0.946139 trees=None (360s)
+Seed 43 OOF ROC AUC: 0.947387
+Seed 44 fold 1/5 ROC AUC: 0.948356 trees=None (397s)
+Seed 44 fold 2/5 ROC AUC: 0.945261 trees=None (437s)
+Seed 44 fold 3/5 ROC AUC: 0.944779 trees=None (474s)
+Seed 44 fold 4/5 ROC AUC: 0.947676 trees=None (511s)
+Seed 44 fold 5/5 ROC AUC: 0.949204 trees=None (547s)
+Seed 44 OOF ROC AUC: 0.947053
+[logreg] OOF ROC AUC (trung bình 3 seed): 0.947435
+Full refit seed 42: None cây (590s)
+Full refit seed 43: None cây (630s)
+Full refit seed 44: None cây (667s)
+Saved models to models\logreg_te_s3_models.pkl
+Saved submission to outputs\submission_logreg_te_s3.csv

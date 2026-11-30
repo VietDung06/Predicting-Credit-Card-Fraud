@@ -1,0 +1,33 @@
+{
+  "model_type": "xgboost",
+  "oof_auc": 0.9485328503999566,
+  "seed_scores": [
+    0.9485328503999566
+  ],
+  "fold_scores": [
+    0.9475841408448783,
+    0.9498796405184603,
+    0.953081631704927,
+    0.9490711207553613,
+    0.943482439569696
+  ],
+  "seeds": [
+    42
+  ],
+  "folds": 5,
+  "count_encoding": true,
+  "target_encoding": true,
+  "full_refit": false,
+  "refit_trees": {},
+  "best_iterations": {
+    "42": [
+      1121,
+      802,
+      797,
+      1012,
+      1080
+    ]
+  },
+  "n_samples": 699960,
+  "elapsed_seconds": 382.5
+}

@@ -1,0 +1,35 @@
+{
+  "models": [
+    "xgb_te_s3",
+    "lgbm_te_tuned_s3",
+    "cb_te_s3",
+    "logreg_te_s3"
+  ],
+  "single_auc": {
+    "xgb_te_s3": 0.9490571128977587,
+    "lgbm_te_tuned_s3": 0.9492162961430144,
+    "cb_te_s3": 0.9486109019738059,
+    "logreg_te_s3": 0.9474345735630084
+  },
+  "best_single_mean_fold": 0.9492320978981121,
+  "logreg": {
+    "cv_auc": 0.9492603546407992,
+    "C": 1.0,
+    "coefficients": {
+      "xgb_te_s3": 0.5677,
+      "lgbm_te_tuned_s3": 0.5091,
+      "cb_te_s3": 0.6583,
+      "logreg_te_s3": 0.4381
+    }
+  },
+  "hill": {
+    "cv_auc": 0.9493118561207229,
+    "in_sample_auc": 0.9493201322228108,
+    "weights": {
+      "xgb_te_s3": 0.1,
+      "lgbm_te_tuned_s3": 0.6075,
+      "cb_te_s3": 0.2025,
+      "logreg_te_s3": 0.09
+    }
+  }
+}

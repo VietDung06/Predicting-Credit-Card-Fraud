@@ -1,0 +1,25 @@
+[xgboost] 699960 dòng, 5 fold x 3 seed, count_encoding=False, target_encoding=True, full_refit=True
+Seed 42 fold 1/5 ROC AUC: 0.947192 trees=872 (45s)
+Seed 42 fold 2/5 ROC AUC: 0.950267 trees=1414 (123s)
+Seed 42 fold 3/5 ROC AUC: 0.953170 trees=840 (188s)
+Seed 42 fold 4/5 ROC AUC: 0.948968 trees=750 (266s)
+Seed 42 fold 5/5 ROC AUC: 0.943280 trees=1101 (369s)
+Seed 42 OOF ROC AUC: 0.948509
+Seed 43 fold 1/5 ROC AUC: 0.951429 trees=999 (459s)
+Seed 43 fold 2/5 ROC AUC: 0.946786 trees=880 (516s)
+Seed 43 fold 3/5 ROC AUC: 0.948131 trees=1400 (584s)
+Seed 43 fold 4/5 ROC AUC: 0.949488 trees=657 (620s)
+Seed 43 fold 5/5 ROC AUC: 0.947353 trees=849 (664s)
+Seed 43 OOF ROC AUC: 0.948612
+Seed 44 fold 1/5 ROC AUC: 0.949641 trees=1031 (715s)
+Seed 44 fold 2/5 ROC AUC: 0.947285 trees=1152 (782s)
+Seed 44 fold 3/5 ROC AUC: 0.946159 trees=1113 (842s)
+Seed 44 fold 4/5 ROC AUC: 0.948735 trees=738 (888s)
+Seed 44 fold 5/5 ROC AUC: 0.950606 trees=1353 (954s)
+Seed 44 OOF ROC AUC: 0.948458
+[xgboost] OOF ROC AUC (trung bình 3 seed): 0.949057
+Full refit seed 42: 1145 cây (983s)
+Full refit seed 43: 1101 cây (1010s)
+Full refit seed 44: 1240 cây (1040s)
+Saved models to models\xgb_te_s3_models.pkl
+Saved submission to outputs\submission_xgb_te_s3.csv

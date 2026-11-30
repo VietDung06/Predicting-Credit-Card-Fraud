@@ -1,0 +1,48 @@
+Tune xgboost trên gpu: 30 trial, 2 fold, 699960 dòng
+[  0] auc=0.94855 trees=1034 best=0.94855 (16s) *best*
+[  1] auc=0.94814 trees=577 best=0.94855 (28s)
+[  2] auc=0.94788 trees=515 best=0.94855 (41s)
+[  3] auc=0.94822 trees=590 best=0.94855 (53s)
+[  4] auc=0.94802 trees=527 best=0.94855 (65s)
+[  5] auc=0.94861 trees=1593 best=0.94861 (84s) *best*
+[  6] auc=0.94888 trees=2049 best=0.94888 (108s) *best*
+[  7] pruned
+[  8] auc=0.94861 trees=1325 best=0.94888 (130s)
+[  9] auc=0.94860 trees=1144 best=0.94888 (147s)
+[ 10] auc=0.94877 trees=1624 best=0.94888 (167s)
+[ 11] auc=0.94859 trees=1002 best=0.94888 (183s)
+[ 12] pruned
+[ 13] auc=0.94886 trees=1726 best=0.94888 (211s)
+[ 14] auc=0.94874 trees=1831 best=0.94888 (233s)
+[ 15] auc=0.94866 trees=1668 best=0.94888 (254s)
+[ 16] pruned
+[ 17] pruned
+[ 18] auc=0.94891 trees=1859 best=0.94891 (292s) *best*
+[ 19] auc=0.94872 trees=1607 best=0.94891 (311s)
+[ 20] pruned
+[ 21] auc=0.94877 trees=1774 best=0.94891 (339s)
+[ 22] auc=0.94876 trees=1685 best=0.94891 (359s)
+[ 23] auc=0.94885 trees=1841 best=0.94891 (381s)
+[ 24] auc=0.94883 trees=1802 best=0.94891 (403s)
+[ 25] pruned
+[ 26] pruned
+[ 27] auc=0.94883 trees=1977 best=0.94891 (446s)
+[ 28] auc=0.94891 trees=1680 best=0.94891 (466s)
+[ 29] auc=0.94889 trees=1775 best=0.94891 (488s)
+
+=== Kết quả ===
+Config hiện tại (trial 0): AUC 0.94855
+Tốt nhất (trial 18):   AUC 0.94891
+Số cây trung bình: 1859
+Tham số thay đổi so với config.py:
+  max_depth: 3 -> 2
+  min_child_weight: 5 -> 16.76
+  colsample_bytree: 0.3 -> 0.4568
+  subsample: 0.8 -> 0.89
+  reg_lambda: 20.0 -> 1.717
+  reg_alpha: (mặc định) -> 0.3375
+  gamma: 0.5 -> 0.5423
+  scale_pos_weight: 3.0 -> 4.894
+
+Đã lưu outputs\tune_xgboost_te.json và outputs\tune_xgboost_te_trials.csv
+Cập nhật config.py bằng best_params trong file JSON nếu AUC tốt hơn rõ rệt.

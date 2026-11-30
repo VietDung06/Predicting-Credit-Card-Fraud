@@ -1,0 +1,44 @@
+Default metric period is 5 because AUC is/are not implemented for GPU
+Tune catboost trên gpu: 15 trial, 1 fold, 699960 dòng
+[  0] auc=0.94641 trees=3558 best=0.94641 (131s) *best*
+Default metric period is 5 because AUC is/are not implemented for GPU
+[  1] auc=0.94630 trees=2384 best=0.94641 (246s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+[  2] auc=0.94632 trees=2384 best=0.94641 (335s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+[  3] auc=0.94637 trees=3314 best=0.94641 (425s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+[  4] auc=0.94637 trees=2393 best=0.94641 (515s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+Default metric period is 5 because AUC is/are not implemented for GPU
+Default metric period is 5 because AUC is/are not implemented for GPU
+Default metric period is 5 because AUC is/are not implemented for GPU
+Default metric period is 5 because AUC is/are not implemented for GPU
+Default metric period is 5 because AUC is/are not implemented for GPU
+Default metric period is 5 because AUC is/are not implemented for GPU
+Default metric period is 5 because AUC is/are not implemented for GPU
+Default metric period is 5 because AUC is/are not implemented for GPU
+Default metric period is 5 because AUC is/are not implemented for GPU
+[  5] pruned
+[  6] pruned
+[  7] pruned
+[  8] pruned
+[  9] pruned
+[ 10] pruned
+[ 11] pruned
+[ 12] pruned
+[ 13] pruned
+[ 14] pruned
+
+=== Kết quả ===
+Config hiện tại (trial 0): AUC 0.94641
+Tốt nhất (trial 0):   AUC 0.94641
+Số cây trung bình: 3558
+Tham số thay đổi so với config.py:
+  depth: 3 -> 3
+  l2_leaf_reg: 10.0 -> 10
+  border_count: 254 -> 254
+  random_strength: (mặc định) -> 1
+
+Đã lưu outputs\tune_catboost_te.json và outputs\tune_catboost_te_trials.csv
+Cập nhật config.py bằng best_params trong file JSON nếu AUC tốt hơn rõ rệt.

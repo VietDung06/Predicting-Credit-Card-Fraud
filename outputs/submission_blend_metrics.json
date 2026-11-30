@@ -1,0 +1,7 @@
+{
+  "oof_auc": 0.947551125051194,
+  "weights": {
+    "oof_xgb_tuned": 0.65,
+    "oof_lgbm_tuned": 0.35
+  }
+}

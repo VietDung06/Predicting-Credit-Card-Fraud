@@ -23,7 +23,7 @@ if not MODEL_FILE.exists():
     st.stop()
 
 artifact = load_artifact()
-MODEL_NAMES = {"xgboost": "XGBoost", "lightgbm": "LightGBM"}
+MODEL_NAMES = {"xgboost": "XGBoost", "lightgbm": "LightGBM", "catboost": "CatBoost", "logreg": "Logistic Regression"}
 model_name = MODEL_NAMES.get(artifact.get("model_type", "xgboost"), "XGBoost")
 st.caption(f"Mô hình {model_name} ensemble với 5-fold StratifiedKFold")
 st.sidebar.metric("OOF ROC AUC", f"{artifact.get('oof_auc', 0):.4f}")

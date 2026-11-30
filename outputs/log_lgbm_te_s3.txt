@@ -1,0 +1,25 @@
+[lightgbm] 699960 dòng, 5 fold x 3 seed, count_encoding=False, target_encoding=True, full_refit=True
+Seed 42 fold 1/5 ROC AUC: 0.946763 trees=456 (21s)
+Seed 42 fold 2/5 ROC AUC: 0.950036 trees=523 (42s)
+Seed 42 fold 3/5 ROC AUC: 0.952846 trees=516 (63s)
+Seed 42 fold 4/5 ROC AUC: 0.948750 trees=424 (82s)
+Seed 42 fold 5/5 ROC AUC: 0.942866 trees=610 (105s)
+Seed 42 OOF ROC AUC: 0.948193
+Seed 43 fold 1/5 ROC AUC: 0.951461 trees=540 (128s)
+Seed 43 fold 2/5 ROC AUC: 0.946763 trees=578 (151s)
+Seed 43 fold 3/5 ROC AUC: 0.948341 trees=738 (176s)
+Seed 43 fold 4/5 ROC AUC: 0.949248 trees=391 (198s)
+Seed 43 fold 5/5 ROC AUC: 0.947112 trees=422 (223s)
+Seed 43 OOF ROC AUC: 0.948563
+Seed 44 fold 1/5 ROC AUC: 0.949425 trees=440 (246s)
+Seed 44 fold 2/5 ROC AUC: 0.947114 trees=417 (268s)
+Seed 44 fold 3/5 ROC AUC: 0.945963 trees=650 (295s)
+Seed 44 fold 4/5 ROC AUC: 0.948829 trees=509 (320s)
+Seed 44 fold 5/5 ROC AUC: 0.950120 trees=773 (348s)
+Seed 44 OOF ROC AUC: 0.948257
+[lightgbm] OOF ROC AUC (trung bình 3 seed): 0.948996
+Full refit seed 42: 582 cây (366s)
+Full refit seed 43: 614 cây (384s)
+Full refit seed 44: 642 cây (403s)
+Saved models to models\lgbm_te_s3_models.pkl
+Saved submission to outputs\submission_lgbm_te_s3.csv
