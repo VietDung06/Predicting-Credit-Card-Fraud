@@ -1,0 +1,40 @@
+{
+  "models": [
+    "xgb_dk_s3",
+    "lgbm_dk_s3",
+    "cb_dk_s3",
+    "logreg_dk_s3",
+    "glmboost_dk_s1",
+    "xgb_te_tuned_s3",
+    "lgbm_te_tuned_s3",
+    "cb_te_s3",
+    "logreg_te_s3"
+  ],
+  "single_auc": {
+    "xgb_dk_s3": 0.950814742353073,
+    "lgbm_dk_s3": 0.9507183016148564,
+    "cb_dk_s3": 0.9502668276767486,
+    "logreg_dk_s3": 0.9492193708957694,
+    "glmboost_dk_s1": 0.9500805430533278,
+    "xgb_te_tuned_s3": 0.9491700153777127,
+    "lgbm_te_tuned_s3": 0.9492162961430144,
+    "cb_te_s3": 0.9486109019738059,
+    "logreg_te_s3": 0.9474345735630084
+  },
+  "best_single_mean_fold": 0.9508291862620804,
+  "logreg": {
+    "cv_auc": 0.9510376391910687,
+    "C": 1.0,
+    "coefficients": {
+      "xgb_dk_s3": 0.5084,
+      "lgbm_dk_s3": 0.492,
+      "cb_dk_s3": 0.6617,
+      "logreg_dk_s3": 0.3236,
+      "glmboost_dk_s1": 0.4244,
+      "xgb_te_tuned_s3": -0.0255,
+      "lgbm_te_tuned_s3": 0.0056,
+      "cb_te_s3": 0.0568,
+      "logreg_te_s3": -0.227
+    }
+  }
+}

@@ -1,0 +1,25 @@
+[logreg] 699960 dòng, 5 fold x 3 seed, count_encoding=False, target_encoding=True, te_extended=False, digit_keys=True, full_refit=True
+Seed 42 fold 1/5 ROC AUC: 0.948077 (31s)
+Seed 42 fold 2/5 ROC AUC: 0.949971 (63s)
+Seed 42 fold 3/5 ROC AUC: 0.953413 (95s)
+Seed 42 fold 4/5 ROC AUC: 0.949345 (127s)
+Seed 42 fold 5/5 ROC AUC: 0.942990 (160s)
+Seed 42 OOF ROC AUC: 0.948722
+Seed 43 fold 1/5 ROC AUC: 0.951705 (192s)
+Seed 43 fold 2/5 ROC AUC: 0.947964 (224s)
+Seed 43 fold 3/5 ROC AUC: 0.947624 (263s)
+Seed 43 fold 4/5 ROC AUC: 0.950694 (318s)
+Seed 43 fold 5/5 ROC AUC: 0.947904 (369s)
+Seed 43 OOF ROC AUC: 0.949166
+Seed 44 fold 1/5 ROC AUC: 0.950154 (401s)
+Seed 44 fold 2/5 ROC AUC: 0.947498 (451s)
+Seed 44 fold 3/5 ROC AUC: 0.945934 (502s)
+Seed 44 fold 4/5 ROC AUC: 0.949845 (553s)
+Seed 44 fold 5/5 ROC AUC: 0.950580 (603s)
+Seed 44 OOF ROC AUC: 0.948795
+[logreg] OOF ROC AUC (trung bình 3 seed): 0.949219
+Full refit seed 42: (664s)
+Full refit seed 43: (719s)
+Full refit seed 44: (771s)
+Saved models to models\logreg_dk_s3_models.pkl
+Saved submission to outputs\submission_logreg_dk_s3.csv

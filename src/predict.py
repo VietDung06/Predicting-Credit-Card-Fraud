@@ -7,7 +7,7 @@ import joblib
 import pandas as pd
 
 from .config import ID_COLUMN, MODEL_FILE
-from .features import add_count_features, create_features
+from .features import add_count_features, add_digit_keys, create_features
 
 
 def load_artifact(model_path: Union[str, Path] = MODEL_FILE) -> dict:
@@ -25,6 +25,8 @@ def predict_fraud(
     artifact = load_artifact(model_path)
 
     frame = create_features(frame)
+    if artifact.get("digit_keys"):
+        frame = add_digit_keys(frame)
     if artifact.get("count_maps"):
         frame = add_count_features(frame, artifact["count_maps"])
     feature_columns = artifact["feature_columns"]

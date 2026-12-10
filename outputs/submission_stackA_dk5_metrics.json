@@ -1,0 +1,28 @@
+{
+  "models": [
+    "xgb_dk_s3",
+    "lgbm_dk_s3",
+    "cb_dk_s3",
+    "logreg_dk_s3",
+    "glmboost_dk_s1"
+  ],
+  "single_auc": {
+    "xgb_dk_s3": 0.950814742353073,
+    "lgbm_dk_s3": 0.9507183016148564,
+    "cb_dk_s3": 0.9502668276767486,
+    "logreg_dk_s3": 0.9492193708957694,
+    "glmboost_dk_s1": 0.9500805430533278
+  },
+  "best_single_mean_fold": 0.9508291862620804,
+  "logreg": {
+    "cv_auc": 0.9510050564404023,
+    "C": 1.0,
+    "coefficients": {
+      "xgb_dk_s3": 0.4565,
+      "lgbm_dk_s3": 0.4097,
+      "cb_dk_s3": 0.6341,
+      "logreg_dk_s3": 0.3736,
+      "glmboost_dk_s1": 0.3507
+    }
+  }
+}

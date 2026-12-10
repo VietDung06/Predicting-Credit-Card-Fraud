@@ -109,6 +109,34 @@ Tune lại trên bộ feature có target encoding (GPU):
 - CatBoost: 15 trial không tìm được bộ tốt hơn config hiện tại, giữ nguyên.
 - Thêm `xgb_te_tuned_s3` vào stack 10 model: LR stack CV 0.94934 (gần như không đổi so với 9 model).
 
+## Digit keys và GLM-boost (pipeline tốt nhất hiện tại, CV stack 0.95104)
+
+`--digit-keys` (cùng `--target-encoding`): tách mỗi cột số thành các khoá theo chữ số (phần nguyên, phần thập phân, hàng chục/trăm, độ phân giải 0.1, chữ số cuối, 1–2 chữ số đầu kèm độ dài) và target-encode trong fold với m-estimate `DIGIT_TE_SMOOTH = 20`. 50 khoá cho 8 cột (`DIGIT_KEY_DECIMALS`). Khai thác "dấu vân tay" của bộ sinh dữ liệu synthetic, **không có ý nghĩa với giao dịch thật**, nên chỉ dùng cho Kaggle.
+
+`--model glmboost` (`src/glmboost.py`): Logistic Regression (C=0.01) cross-fit 5 phần trong fold cho ra logit nền, LightGBM 4 lá (lr 0.03, colsample 0.5, min_child_samples 100) học phần dư qua `init_score`. Tham số: `GLMBOOST_PARAMS`.
+
+```powershell
+python -m src.train --model xgboost --device gpu --target-encoding --digit-keys --params outputs/tune_xgboost_te.json --seeds 3 --full-refit --model-output models/xgb_dk_s3_models.pkl --submission-output outputs/submission_xgb_dk_s3.csv --oof-output outputs/oof_xgb_dk_s3.csv
+python -m src.train --model lightgbm --target-encoding --digit-keys --params outputs/tune_lightgbm_te.json --seeds 3 --full-refit --model-output models/lgbm_dk_s3_models.pkl --submission-output outputs/submission_lgbm_dk_s3.csv --oof-output outputs/oof_lgbm_dk_s3.csv
+python -m src.train --model catboost --device gpu --target-encoding --digit-keys --seeds 3 --full-refit --model-output models/cb_dk_s3_models.pkl --submission-output outputs/submission_cb_dk_s3.csv --oof-output outputs/oof_cb_dk_s3.csv
+python -m src.train --model logreg --target-encoding --digit-keys --seeds 3 --full-refit --model-output models/logreg_dk_s3_models.pkl --submission-output outputs/submission_logreg_dk_s3.csv --oof-output outputs/oof_logreg_dk_s3.csv
+python -m src.train --model glmboost --target-encoding --digit-keys --seeds 3 --model-output models/glmboost_dk_s3_models.pkl --submission-output outputs/submission_glmboost_dk_s3.csv --oof-output outputs/oof_glmboost_dk_s3.csv
+python -m src.stack --method logreg --oof outputs/oof_xgb_dk_s3.csv outputs/oof_lgbm_dk_s3.csv outputs/oof_cb_dk_s3.csv outputs/oof_logreg_dk_s3.csv outputs/oof_glmboost_dk_s3.csv --sub outputs/submission_xgb_dk_s3.csv outputs/submission_lgbm_dk_s3.csv outputs/submission_cb_dk_s3.csv outputs/submission_logreg_dk_s3.csv outputs/submission_glmboost_dk_s3.csv --output outputs/submission_stack_dk5_final.csv
+```
+
+(Lần chạy thực tế: GLM-boost chạy seed 42 rồi seed 43–44 bằng `--seed-start 43 --seeds 2`, sau đó gộp OOF/test theo trọng số 1:2.)
+
+| Model (3 seed, OOF AUC) | Không digit keys | Có digit keys |
+|---|---|---|
+| XGBoost tuned (GPU) | 0.94917 | 0.95082 |
+| LightGBM tuned | 0.94922 | 0.95072 |
+| GLM-boost | — | 0.95063 |
+| CatBoost (GPU) | 0.94861 | 0.95027 |
+| Logistic Regression | 0.94744 | 0.94922 |
+| **LR stack 5 model** | 0.94934 (10 model) | **0.95104** |
+
+GLM-boost mất ~5–7 phút mỗi fold (6 lần fit GLM trong mỗi fold).
+
 ## Tune siêu tham số (Optuna)
 
 ```powershell

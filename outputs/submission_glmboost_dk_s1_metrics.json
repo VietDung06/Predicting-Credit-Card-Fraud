@@ -1,0 +1,36 @@
+{
+  "model_type": "glmboost",
+  "oof_auc": 0.9500805430533276,
+  "seed_scores": [
+    0.9500805430533276
+  ],
+  "fold_scores": [
+    0.9492505550245479,
+    0.9509449486564937,
+    0.9544325488822144,
+    0.9508908650509578,
+    0.9451889566087412
+  ],
+  "seeds": [
+    42
+  ],
+  "folds": 5,
+  "count_encoding": false,
+  "target_encoding": true,
+  "te_extended": false,
+  "digit_keys": true,
+  "full_refit": false,
+  "params_file": null,
+  "refit_trees": {},
+  "best_iterations": {
+    "42": [
+      1652,
+      1373,
+      596,
+      877,
+      1803
+    ]
+  },
+  "n_samples": 699960,
+  "elapsed_seconds": 1346.5
+}

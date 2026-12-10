@@ -31,7 +31,9 @@ from .config import (
     CATBOOST_PARAMS,
     CATEGORICAL_COLUMNS,
     COUNT_COLUMNS,
+    DIGIT_TE_SMOOTH,
     EXTENDED_NUMERIC,
+    GLMBOOST_PARAMS,
     ID_COLUMN,
     LIGHTGBM_PARAMS,
     LOGREG_MIN_FREQUENCY,
@@ -50,16 +52,25 @@ from .config import (
     TRAIN_FILE,
     XGBOOST_PARAMS,
 )
+from .glmboost import GLMBoostClassifier
 from .features import (
     add_count_features,
+    add_digit_keys,
     create_features,
+    digit_key_columns,
     fit_count_maps,
     prefix_te_names,
 )
 
 
 GPU_MODELS = ("xgboost", "catboost")
-N_TREES_KEY = {"xgboost": "n_estimators", "lightgbm": "n_estimators", "catboost": "iterations"}
+N_TREES_KEY = {
+    "xgboost": "n_estimators",
+    "lightgbm": "n_estimators",
+    "catboost": "iterations",
+    "glmboost": "n_estimators",
+}
+LINEAR_PREPROCESSING_MODELS = ("logreg", "glmboost")
 ENGINEERED_NUMERIC = ["log_amount", "amount_to_balance_ratio", "txn_density", "night_transaction"]
 
 
@@ -88,10 +99,12 @@ def build_classifier(
         return CatBoostClassifier(**params, cat_features=CATEGORICAL_COLUMNS)
     if model_type == "logreg":
         return LogisticRegression(**LOGREG_PARAMS, random_state=random_state)
+    if model_type == "glmboost":
+        return GLMBoostClassifier(**GLMBOOST_PARAMS, random_state=random_state)
     raise ValueError(f"Mô hình không được hỗ trợ: {model_type}")
 
 
-def build_target_encoder(random_state: int = RANDOM_STATE) -> Pipeline:
+def build_target_encoder(random_state: int = RANDOM_STATE, smooth="auto") -> Pipeline:
     # TargetEncoder.fit_transform tự cross-fit (5 fold nội bộ) nên giá trị encode
     # trên tập train không chứa nhãn của chính dòng đó -> không leak.
     # Đổi tên cột ra thành te_<col> để không trùng với cột số gốc.
@@ -101,6 +114,7 @@ def build_target_encoder(random_state: int = RANDOM_STATE) -> Pipeline:
                 "encoder",
                 TargetEncoder(
                     target_type="binary",
+                    smooth=smooth,
                     cv=5,
                     shuffle=True,
                     random_state=random_state,
@@ -119,6 +133,7 @@ def build_pipeline(
     extra_numeric: list[str] | None = None,
     random_state: int = RANDOM_STATE,
     te_extended: bool = False,
+    digit_keys: bool = False,
 ) -> Pipeline:
     numeric_columns = NUMERIC_COLUMNS + ENGINEERED_NUMERIC + list(extra_numeric or [])
     te_columns = list(TARGET_ENCODE_COLUMNS)
@@ -126,9 +141,15 @@ def build_pipeline(
         numeric_columns += EXTENDED_NUMERIC
         te_columns += TARGET_ENCODE_EXTENDED
 
-    if model_type == "logreg":
+    if model_type in LINEAR_PREPROCESSING_MODELS:
         return build_logreg_pipeline(
-            numeric_columns, target_encoding, random_state, te_extended, te_columns
+            numeric_columns,
+            target_encoding,
+            random_state,
+            te_extended,
+            te_columns,
+            digit_keys,
+            model_type=model_type,
         )
 
     transformers = [
@@ -168,6 +189,14 @@ def build_pipeline(
         transformers.append(
             ("target", build_target_encoder(random_state), te_columns)
         )
+    if digit_keys:
+        transformers.append(
+            (
+                "digits",
+                build_target_encoder(random_state, smooth=DIGIT_TE_SMOOTH),
+                digit_key_columns(),
+            )
+        )
 
     if model_type == "catboost":
         preprocessor = ColumnTransformer(
@@ -188,6 +217,8 @@ def build_logreg_pipeline(
     random_state: int = RANDOM_STATE,
     te_extended: bool = False,
     te_columns: list[str] | None = None,
+    digit_keys: bool = False,
+    model_type: str = "logreg",
 ) -> Pipeline:
     onehot_columns = CATEGORICAL_COLUMNS + PAIR_COLUMNS + NUMERIC_COLUMNS
     if te_extended:
@@ -228,9 +259,13 @@ def build_logreg_pipeline(
         encoder = build_target_encoder(random_state)
         encoder.steps.append(("scaler", StandardScaler()))
         transformers.append(("target", encoder, te_columns or TARGET_ENCODE_COLUMNS))
+    if digit_keys:
+        encoder = build_target_encoder(random_state, smooth=DIGIT_TE_SMOOTH)
+        encoder.steps.append(("scaler", StandardScaler()))
+        transformers.append(("digits", encoder, digit_key_columns()))
 
     preprocessor = ColumnTransformer(transformers=transformers, remainder="drop")
-    classifier = build_classifier("logreg", 1.0, random_state=random_state)
+    classifier = build_classifier(model_type, 1.0, random_state=random_state)
     return Pipeline([("preprocessor", preprocessor), ("classifier", classifier)])
 
 
@@ -301,6 +336,14 @@ def fit_classifier(
             early_stopping_rounds=early_stopping_rounds,
             use_best_model=True,
         )
+    elif model_type == "glmboost":
+        classifier.fit(
+            X_train_processed,
+            y_train,
+            eval_X=X_valid_processed,
+            eval_y=y_valid,
+            early_stopping_rounds=early_stopping_rounds,
+        )
     elif model_type == "logreg":
         # Không có early stopping; tập valid chỉ dùng để chấm điểm.
         classifier.fit(X_train_processed, y_train)
@@ -312,6 +355,8 @@ def best_iteration(classifier, model_type: str) -> int | None:
     """Số cây tốt nhất (đếm từ 1) sau early stopping; None với model không phải cây."""
     if model_type not in N_TREES_KEY:
         return None
+    if model_type == "glmboost":
+        return int(classifier.best_iteration_)
     if model_type == "lightgbm":
         return int(classifier.best_iteration_)
     if model_type == "xgboost":
@@ -371,10 +416,21 @@ def main() -> None:
         help="Cùng với --target-encoding: thêm TE cho risk_flags và các cặp feature mạnh",
     )
     parser.add_argument(
+        "--digit-keys",
+        action="store_true",
+        help="Thêm target encoding (m-estimate) cho các khoá chữ số của cột số (xem add_digit_keys)",
+    )
+    parser.add_argument(
         "--seeds",
         type=int,
         default=1,
         help="Số seed (mỗi seed đổi cả cách chia fold lẫn seed model); OOF/test lấy trung bình",
+    )
+    parser.add_argument(
+        "--seed-start",
+        type=int,
+        default=RANDOM_STATE,
+        help="Seed đầu tiên (các seed là seed-start, seed-start+1, ...); dùng để chạy thêm seed",
     )
     parser.add_argument(
         "--full-refit",
@@ -454,6 +510,10 @@ def main() -> None:
     train_df = create_features(train_df)
     test_df = create_features(test_df)
 
+    if args.digit_keys:
+        train_df = add_digit_keys(train_df)
+        test_df = add_digit_keys(test_df)
+
     count_maps = None
     count_columns: list[str] = []
     if args.count_encoding:
@@ -476,6 +536,7 @@ def main() -> None:
         target_encoding=args.target_encoding,
         extra_numeric=count_columns,
         te_extended=args.te_extended,
+        digit_keys=args.digit_keys,
     )
     override_params = {}
     if args.params is not None:
@@ -491,11 +552,11 @@ def main() -> None:
     if args.learning_rate is not None:
         override_params["classifier__learning_rate"] = args.learning_rate
 
-    seeds = [RANDOM_STATE + offset for offset in range(args.seeds)]
+    seeds = [args.seed_start + offset for offset in range(args.seeds)]
     print(
         f"[{args.model}] {len(X)} dòng, {args.folds} fold x {len(seeds)} seed, "
         f"count_encoding={args.count_encoding}, target_encoding={args.target_encoding}, "
-        f"te_extended={args.te_extended}, "
+        f"te_extended={args.te_extended}, digit_keys={args.digit_keys}, "
         f"full_refit={args.full_refit}",
         flush=True,
     )
@@ -608,6 +669,7 @@ def main() -> None:
         "count_maps": count_maps,
         "target_encoding": args.target_encoding,
         "te_extended": args.te_extended,
+        "digit_keys": args.digit_keys,
         "full_refit": args.full_refit,
         "refit_trees": refit_trees,
     }
@@ -648,6 +710,7 @@ def main() -> None:
                 "count_encoding": args.count_encoding,
                 "target_encoding": args.target_encoding,
                 "te_extended": args.te_extended,
+                "digit_keys": args.digit_keys,
                 "full_refit": args.full_refit,
                 "params_file": str(args.params) if args.params else None,
                 "refit_trees": refit_trees,

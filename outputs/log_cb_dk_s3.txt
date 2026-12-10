@@ -1,0 +1,43 @@
+[catboost] 699960 dòng, 5 fold x 3 seed, count_encoding=False, target_encoding=True, te_extended=False, digit_keys=True, full_refit=True
+Default metric period is 5 because AUC is/are not implemented for GPU
+Seed 42 fold 1/5 ROC AUC: 0.948442 trees=2872 (161s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+Seed 42 fold 2/5 ROC AUC: 0.950383 trees=3915 (449s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+Seed 42 fold 3/5 ROC AUC: 0.954527 trees=1701 (662s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+Seed 42 fold 4/5 ROC AUC: 0.950304 trees=2182 (778s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+Seed 42 fold 5/5 ROC AUC: 0.944277 trees=3193 (1006s)
+Seed 42 OOF ROC AUC: 0.949505
+Default metric period is 5 because AUC is/are not implemented for GPU
+Seed 43 fold 1/5 ROC AUC: 0.953257 trees=4249 (1327s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+Seed 43 fold 2/5 ROC AUC: 0.948342 trees=3136 (1536s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+Seed 43 fold 3/5 ROC AUC: 0.949274 trees=4069 (1751s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+Seed 43 fold 4/5 ROC AUC: 0.950435 trees=1631 (1830s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+Seed 43 fold 5/5 ROC AUC: 0.949049 trees=2821 (1955s)
+Seed 43 OOF ROC AUC: 0.950064
+Default metric period is 5 because AUC is/are not implemented for GPU
+Seed 44 fold 1/5 ROC AUC: 0.951207 trees=4997 (2211s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+Seed 44 fold 2/5 ROC AUC: 0.948994 trees=1881 (2331s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+Seed 44 fold 3/5 ROC AUC: 0.947085 trees=2270 (2466s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+Seed 44 fold 4/5 ROC AUC: 0.950831 trees=3783 (2934s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+Seed 44 fold 5/5 ROC AUC: 0.951223 trees=2893 (3307s)
+Seed 44 OOF ROC AUC: 0.949868
+Default metric period is 5 because AUC is/are not implemented for GPU
+[catboost] OOF ROC AUC (trung bình 3 seed): 0.950267
+Full refit seed 42: 3189 cây (3649s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+Full refit seed 43: 3659 cây (3949s)
+Default metric period is 5 because AUC is/are not implemented for GPU
+Full refit seed 44: 3640 cây (4501s)
+Saved models to models\cb_dk_s3_models.pkl
+Saved submission to outputs\submission_cb_dk_s3.csv

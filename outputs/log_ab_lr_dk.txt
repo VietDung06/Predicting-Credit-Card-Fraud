@@ -1,0 +1,10 @@
+[logreg] 699960 dòng, 5 fold x 1 seed, count_encoding=False, target_encoding=True, te_extended=False, digit_keys=True, full_refit=False
+Seed 42 fold 1/5 ROC AUC: 0.948077 (29s)
+Seed 42 fold 2/5 ROC AUC: 0.949971 (59s)
+Seed 42 fold 3/5 ROC AUC: 0.953413 (88s)
+Seed 42 fold 4/5 ROC AUC: 0.949345 (118s)
+Seed 42 fold 5/5 ROC AUC: 0.942990 (147s)
+Seed 42 OOF ROC AUC: 0.948722
+[logreg] OOF ROC AUC (trung bình 1 seed): 0.948722
+Saved models to C:\Users\ADMIN\AppData\Local\Temp\claude\98c622b9b4c3f9bd\40290b31-9a85-40de-a7ae-a837bc938900\scratchpad\ab\lr_dk.pkl
+Saved submission to C:\Users\ADMIN\AppData\Local\Temp\claude\98c622b9b4c3f9bd\40290b31-9a85-40de-a7ae-a837bc938900\scratchpad\ab\sub_lr_dk.csv

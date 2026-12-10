@@ -1,0 +1,16 @@
+[glmboost] 699960 dòng, 5 fold x 2 seed, count_encoding=False, target_encoding=True, te_extended=False, digit_keys=True, full_refit=False
+Seed 43 fold 1/5 ROC AUC: 0.953179 trees=1294 (440s)
+Seed 43 fold 2/5 ROC AUC: 0.949117 trees=1280 (874s)
+Seed 43 fold 3/5 ROC AUC: 0.949228 trees=1639 (1241s)
+Seed 43 fold 4/5 ROC AUC: 0.951585 trees=975 (1588s)
+Seed 43 fold 5/5 ROC AUC: 0.949673 trees=2640 (2212s)
+Seed 43 OOF ROC AUC: 0.950545
+Seed 44 fold 1/5 ROC AUC: 0.951390 trees=1383 (2617s)
+Seed 44 fold 2/5 ROC AUC: 0.948732 trees=1190 (2921s)
+Seed 44 fold 3/5 ROC AUC: 0.947859 trees=1333 (3249s)
+Seed 44 fold 4/5 ROC AUC: 0.950821 trees=912 (3540s)
+Seed 44 fold 5/5 ROC AUC: 0.952143 trees=1594 (3738s)
+Seed 44 OOF ROC AUC: 0.950182
+[glmboost] OOF ROC AUC (trung bình 2 seed): 0.950629
+Saved models to models\glmboost_dk_s43_44_models.pkl
+Saved submission to outputs\submission_glmboost_dk_s43_44.csv

@@ -1,0 +1,25 @@
+[lightgbm] 699960 dòng, 5 fold x 3 seed, count_encoding=False, target_encoding=True, te_extended=False, digit_keys=True, full_refit=True
+Seed 42 fold 1/5 ROC AUC: 0.948606 trees=1092 (44s)
+Seed 42 fold 2/5 ROC AUC: 0.950747 trees=1089 (87s)
+Seed 42 fold 3/5 ROC AUC: 0.954251 trees=573 (135s)
+Seed 42 fold 4/5 ROC AUC: 0.951385 trees=1009 (196s)
+Seed 42 fold 5/5 ROC AUC: 0.943787 trees=947 (255s)
+Seed 42 OOF ROC AUC: 0.949659
+Seed 43 fold 1/5 ROC AUC: 0.953079 trees=1032 (319s)
+Seed 43 fold 2/5 ROC AUC: 0.948144 trees=1055 (382s)
+Seed 43 fold 3/5 ROC AUC: 0.949746 trees=1104 (449s)
+Seed 43 fold 4/5 ROC AUC: 0.951021 trees=933 (511s)
+Seed 43 fold 5/5 ROC AUC: 0.948712 trees=701 (564s)
+Seed 43 OOF ROC AUC: 0.950132
+Seed 44 fold 1/5 ROC AUC: 0.951505 trees=1296 (629s)
+Seed 44 fold 2/5 ROC AUC: 0.949205 trees=912 (688s)
+Seed 44 fold 3/5 ROC AUC: 0.947421 trees=1499 (747s)
+Seed 44 fold 4/5 ROC AUC: 0.950277 trees=920 (778s)
+Seed 44 fold 5/5 ROC AUC: 0.952050 trees=1023 (839s)
+Seed 44 OOF ROC AUC: 0.950071
+[lightgbm] OOF ROC AUC (trung bình 3 seed): 0.950718
+Full refit seed 42: 1084 cây (892s)
+Full refit seed 43: 1110 cây (923s)
+Full refit seed 44: 1300 cây (953s)
+Saved models to models\lgbm_dk_s3_models.pkl
+Saved submission to outputs\submission_lgbm_dk_s3.csv

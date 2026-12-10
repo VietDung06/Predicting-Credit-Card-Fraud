@@ -137,6 +137,23 @@ EXTRA_PAIR_COLUMNS = [f"{a}__{b}" for a, b in EXTRA_PAIR_FEATURES]
 TARGET_ENCODE_EXTENDED = ["risk_flags"] + EXTRA_PAIR_COLUMNS
 EXTENDED_NUMERIC = ["risk_flag_count"]
 
+# --digit-keys: tách mỗi giá trị số thành các khoá theo chữ số rồi target-encode.
+# Giá trị = số chữ số thập phân của cột (dữ liệu được làm tròn đúng tới mức này).
+DIGIT_KEY_DECIMALS = {
+    "amount_usd": 2,
+    "hours_since_last_txn": 2,
+    "distance_from_home_km": 2,
+    "account_balance_usd": 2,
+    "velocity_score": 1,
+    "merchant_risk_score": 1,
+    "card_age_months": 0,
+    "customer_age": 0,
+}
+# Cột có giá trị tới hàng nghìn trở lên: thêm khoá hàng trăm.
+DIGIT_KEY_HUNDREDS = ["amount_usd", "account_balance_usd"]
+# m-estimate: (tổng nhãn + m * tỉ lệ chung) / (số dòng + m). Khoá hiếm bị kéo về tỉ lệ chung.
+DIGIT_TE_SMOOTH = 20.0
+
 LOGREG_PARAMS = {
     "C": 0.05,
     "max_iter": 3000,
@@ -146,5 +163,17 @@ LOGREG_PARAMS = {
 # giá trị xuất hiện < LOGREG_MIN_FREQUENCY lần gộp vào nhóm "infrequent".
 LOGREG_MIN_FREQUENCY = 30
 
-SUPPORTED_MODELS = ("xgboost", "lightgbm", "catboost", "logreg")
+# GLM-boost (src/glmboost.py): GLM nền + LightGBM 4 lá học phần sai số.
+GLMBOOST_PARAMS = {
+    "C": 0.01,
+    "inner_folds": 5,
+    "n_estimators": 20000,
+    "learning_rate": 0.03,
+    "num_leaves": 4,
+    "colsample_bytree": 0.5,
+    "min_child_samples": 100,
+    "reg_lambda": 1.0,
+}
+
+SUPPORTED_MODELS = ("xgboost", "lightgbm", "catboost", "logreg", "glmboost")
 TREE_MODELS = ("xgboost", "lightgbm", "catboost")

@@ -1,0 +1,10 @@
+[xgboost] 699960 dòng, 5 fold x 1 seed, count_encoding=False, target_encoding=True, te_extended=False, digit_keys=True, full_refit=False
+Seed 42 fold 1/5 ROC AUC: 0.948961 trees=979 (23s)
+Seed 42 fold 2/5 ROC AUC: 0.951006 trees=1480 (52s)
+Seed 42 fold 3/5 ROC AUC: 0.954747 trees=1106 (79s)
+Seed 42 fold 4/5 ROC AUC: 0.951372 trees=1407 (123s)
+Seed 42 fold 5/5 ROC AUC: 0.944345 trees=1287 (151s)
+Seed 42 OOF ROC AUC: 0.950024
+[xgboost] OOF ROC AUC (trung bình 1 seed): 0.950024
+Saved models to C:\Users\ADMIN\AppData\Local\Temp\claude\98c622b9b4c3f9bd\40290b31-9a85-40de-a7ae-a837bc938900\scratchpad\ab\xgb_dk.pkl
+Saved submission to C:\Users\ADMIN\AppData\Local\Temp\claude\98c622b9b4c3f9bd\40290b31-9a85-40de-a7ae-a837bc938900\scratchpad\ab\sub_xgb_dk.csv

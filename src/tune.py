@@ -25,7 +25,7 @@ from .config import (
     TRAIN_FILE,
     XGBOOST_PARAMS,
 )
-from .features import create_features
+from .features import add_digit_keys, create_features
 from .train import build_pipeline, fit_classifier
 
 CONFIG_PARAMS = {
@@ -133,6 +133,11 @@ def main() -> None:
         action="store_true",
         help="Cùng với --target-encoding: thêm TE cho risk_flags và các cặp feature mạnh",
     )
+    parser.add_argument(
+        "--digit-keys",
+        action="store_true",
+        help="Tune trên bộ feature có target encoding cho khoá chữ số (giống train.py --digit-keys)",
+    )
     parser.add_argument("--study-name", default=None, help="Mặc định tune_<model>")
     parser.add_argument("--output", type=Path, default=None, help="Mặc định outputs/tune_<model>.json")
     args = parser.parse_args()
@@ -154,6 +159,8 @@ def main() -> None:
     if args.sample_fraction < 1.0:
         train_df = train_df.sample(frac=args.sample_fraction, random_state=RANDOM_STATE)
     train_df = create_features(train_df.reset_index(drop=True))
+    if args.digit_keys:
+        train_df = add_digit_keys(train_df)
     y = train_df[TARGET_COLUMN].astype(int)
     X = train_df.drop(columns=[ID_COLUMN, TARGET_COLUMN])
     scale_pos_weight = float((y == 0).sum() / max((y == 1).sum(), 1))
@@ -166,6 +173,7 @@ def main() -> None:
             args.model,
             target_encoding=args.target_encoding,
             te_extended=args.te_extended,
+            digit_keys=args.digit_keys,
         ).named_steps["preprocessor"]
         folds.append(
             (
@@ -260,6 +268,7 @@ def main() -> None:
                 "eval_folds": args.eval_folds,
                 "target_encoding": args.target_encoding,
                 "te_extended": args.te_extended,
+                "digit_keys": args.digit_keys,
                 "n_samples": len(X),
                 "baseline_auc": baseline,
                 "best_auc": best.value,

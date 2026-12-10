@@ -6,10 +6,65 @@ import pandas as pd
 from .config import (
     BOOLEAN_COLUMNS,
     CATEGORICAL_COLUMNS,
+    DIGIT_KEY_DECIMALS,
+    DIGIT_KEY_HUNDREDS,
     EXTRA_PAIR_FEATURES,
     PAIR_FEATURES,
     RISK_FLAG_COLUMNS,
 )
+
+
+def _digit_key_names(column: str, decimals: int) -> list[str]:
+    if decimals == 0:
+        keys = ["tens", "last"]
+    else:
+        keys = ["int", "frac", "tens", "ndig", "sig1", "sig2"]
+        if decimals == 2:
+            keys += ["tenth", "last"]
+        if column in DIGIT_KEY_HUNDREDS:
+            keys.append("hundreds")
+    return [f"dk_{column}_{key}" for key in keys]
+
+
+def digit_key_columns() -> list[str]:
+    return [
+        name
+        for column, decimals in DIGIT_KEY_DECIMALS.items()
+        for name in _digit_key_names(column, decimals)
+    ]
+
+
+def add_digit_keys(df: pd.DataFrame) -> pd.DataFrame:
+    """Tách mỗi giá trị số thành các khoá số nguyên theo chữ số (vd 42.86 -> phần nguyên 42,
+    phần thập phân 86, hàng chục 4, 0.1 là 428, chữ số cuối 6, 1-2 chữ số đầu kèm độ dài...).
+
+    Dữ liệu synthetic mang thông tin theo từng cấp chữ số; các khoá này được target-encode
+    trong fold (--digit-keys). Không có ý nghĩa với dữ liệu giao dịch thật.
+    """
+    result = df.copy()
+    for column, decimals in DIGIT_KEY_DECIMALS.items():
+        if column not in result.columns:
+            continue
+        scale = 10**decimals
+        values = pd.to_numeric(result[column], errors="coerce").fillna(-1).to_numpy()
+        c = np.round(values * scale).astype(np.int64)
+        positive = np.maximum(c, 1)
+        ndig = np.floor(np.log10(positive)).astype(np.int64) + 1
+        keys = {
+            "int": c // scale,
+            "frac": c % scale,
+            "tens": c // (scale * 10),
+            "hundreds": c // (scale * 100),
+            "tenth": c // 10,
+            "last": c % 10,
+            "ndig": ndig,
+            "sig1": (c // 10 ** np.maximum(ndig - 1, 0)) * 100 + ndig,
+            "sig2": (c // 10 ** np.maximum(ndig - 2, 0)) * 100 + ndig,
+        }
+        for name in _digit_key_names(column, decimals):
+            key = name.removeprefix(f"dk_{column}_")
+            result[name] = np.where(c < 0, -1, keys[key]).astype(np.int32)
+    return result
 
 
 def prefix_te_names(transformer, input_features):
