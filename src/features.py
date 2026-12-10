@@ -9,6 +9,7 @@ from .config import (
     DIGIT_KEY_DECIMALS,
     DIGIT_KEY_HUNDREDS,
     EXTRA_PAIR_FEATURES,
+    NUMERIC_COLUMNS,
     PAIR_FEATURES,
     RISK_FLAG_COLUMNS,
 )
@@ -102,8 +103,7 @@ def create_features(df: pd.DataFrame) -> pd.DataFrame:
                 .str.strip()
                 .str.lower()
                 .map({"true": 1, "1": 1, "yes": 1, "false": 0, "0": 0, "no": 0})
-                .fillna(0)
-                .astype("int8")
+                .astype("float32")
             )
 
     for column in CATEGORICAL_COLUMNS:
@@ -114,13 +114,7 @@ def create_features(df: pd.DataFrame) -> pd.DataFrame:
         if {left, right}.issubset(result.columns):
             result[f"{left}__{right}"] = result[left] + "|" + result[right]
 
-    numeric_aliases = [
-        "amount_usd",
-        "account_balance_usd",
-        "hours_since_last_txn",
-        "txn_count_last_24h",
-    ]
-    for column in numeric_aliases:
+    for column in NUMERIC_COLUMNS:
         if column in result.columns:
             result[column] = pd.to_numeric(result[column], errors="coerce")
 
@@ -136,9 +130,13 @@ def create_features(df: pd.DataFrame) -> pd.DataFrame:
         )
 
     if "time_of_day_hour" in result.columns:
-        result["night_transaction"] = (
-            (result["time_of_day_hour"] >= 22) | (result["time_of_day_hour"] <= 5)
-        ).astype("int8")
+        hour = result["time_of_day_hour"]
+
+        result["night_transaction"] = np.where(
+            hour.isna(),
+            np.nan,
+            ((hour >= 22) | (hour <= 5)).astype("float32")
+        )
 
     # Feature tổ hợp cho --te-extended (chỉ được dùng khi bật cờ đó).
     present_flags = [column for column in BOOLEAN_COLUMNS if column in result.columns]

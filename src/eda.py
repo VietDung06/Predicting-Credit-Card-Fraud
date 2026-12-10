@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 
-from .config import OUTPUT_DIR, TARGET_COLUMN, TRAIN_FILE
+from .config import MODEL_FILE, OUTPUT_DIR, TARGET_COLUMN, TRAIN_FILE
 
 
 def save_class_balance(df: pd.DataFrame) -> None:
@@ -84,24 +84,39 @@ def save_correlation(df: pd.DataFrame) -> None:
 
 
 def save_feature_importance() -> None:
-    model_file = __import__("src.config", fromlist=["MODEL_FILE"]).MODEL_FILE
-    if not model_file.exists():
+    if not MODEL_FILE.exists():
         return
     import joblib
 
-    artifact = joblib.load(model_file)
+    artifact = joblib.load(MODEL_FILE)
+    models = artifact["models"]
+    # Artifact ensemble (src.train_ensemble) lưu dict {model_type: [fold models]}.
+    if isinstance(models, dict):
+        models = [model for fold_models in models.values() for model in fold_models]
     importances = []
-    for pipeline in artifact["models"]:
-        preprocessor = pipeline.named_steps["preprocessor"]
-        classifier = pipeline.named_steps["classifier"]
-        names = preprocessor.get_feature_names_out()
-        importances.append(
-            pd.Series(classifier.feature_importances_, index=names)
-        )
+    for pipeline in models:
+        if hasattr(pipeline, "named_steps"):
+            classifier = pipeline.named_steps["classifier"]
+            names = pipeline.named_steps["preprocessor"].get_feature_names_out()
+        else:  # CatBoost trong ensemble được lưu trực tiếp, không bọc Pipeline.
+            classifier = pipeline
+            names = getattr(classifier, "feature_names_", None)
+        if names is None or not hasattr(classifier, "feature_importances_"):
+            continue
+        importance = pd.Series(classifier.feature_importances_, index=names, dtype=float)
+        # Chuẩn hoá để các thư viện có thang importance khác nhau đóng góp ngang nhau.
+        importances.append(importance / importance.sum())
+    if not importances:
+        return
     average = pd.concat(importances, axis=1).mean(axis=1).sort_values(ascending=False).head(25)
     fig, ax = plt.subplots(figsize=(10, 8))
     average.sort_values().plot(kind="barh", ax=ax, color="#72B7B2")
-    ax.set_title("Feature importance trung bình (XGBoost)")
+    model_names = {"xgboost": "XGBoost", "lightgbm": "LightGBM", "catboost": "CatBoost"}
+    if "model_types" in artifact:
+        model_name = " + ".join(model_names.get(name, name) for name in artifact["model_types"])
+    else:
+        model_name = model_names.get(artifact.get("model_type", "xgboost"), "mô hình")
+    ax.set_title(f"Feature importance trung bình ({model_name})")
     fig.tight_layout()
     fig.savefig(OUTPUT_DIR / "feature_importance.png", dpi=150)
     plt.close(fig)

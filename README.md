@@ -13,9 +13,10 @@ src/
   features.py  feature engineering dùng chung cho train và demo
   eda.py       tạo biểu đồ phân tích
   train.py     training 5-fold và xuất submission
+  train_ensemble.py  train cùng lúc XGBoost + CatBoost + LightGBM (từ nhánh main)
   tune.py      tune siêu tham số bằng Optuna
   blend.py     blend OOF/submission của nhiều model
-  predict.py   load ensemble và dự đoán 1 dòng/batch
+  predict.py   load artifact (đơn mô hình hoặc ensemble) và dự đoán 1 dòng/batch
 app_demo.py    ứng dụng Streamlit offline
 ```
 
@@ -188,6 +189,18 @@ Output:
 - `outputs/submission.csv`: file nộp Kaggle
 - `outputs/training_metrics.json`: OOF AUC và AUC từng fold
 
+## Ensemble XGBoost + CatBoost + LightGBM (từ nhánh main)
+
+```powershell
+python -m src.train_ensemble
+python -m src.train_ensemble --sample-fraction 0.1 --folds 3 --n-estimators 50   # chạy thử nhanh
+```
+
+Train 3 mô hình trên cùng các fold và trộn theo `MODEL_WEIGHTS` (mặc định 1/3 mỗi model). Tham số
+nằm trong `ENSEMBLE_*_PARAMS` ở `src/config.py`, tách riêng khỏi tham số đã tune của `src.train`.
+Artifact lưu `models` dạng dict `{model_type: [fold models]}` cùng `model_weights`; `src/predict.py`
+và `app_demo.py` đọc được cả định dạng này lẫn định dạng list của `src.train`.
+
 ## EDA
 
 Sau khi training:
@@ -210,7 +223,7 @@ python -c "from src.predict import predict_csv; print(predict_csv('data/test.csv
 streamlit run app_demo.py
 ```
 
-Trình duyệt mặc định mở giao diện tại `http://localhost:8501`. Demo hỗ trợ nhập một giao dịch và tải lên CSV để dự đoán batch.
+Trình duyệt mặc định mở giao diện tại `http://localhost:8501`. Demo hỗ trợ nhập một giao dịch và tải lên CSV để dự đoán batch. Sidebar cho chọn bất kỳ file `models/*.pkl` nào.
 
 ## Chạy trên Kaggle
 
