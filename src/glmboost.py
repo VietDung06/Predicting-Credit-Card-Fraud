@@ -1,10 +1,3 @@
-"""GLM-boost: Logistic Regression làm nền, LightGBM rất nông học phần sai số còn lại.
-
-- Logit của GLM cho các dòng train lấy từ cross-fit bên trong (inner_folds), để booster
-  không học trên logit đã "thấy" nhãn của chính dòng đó (nếu không sẽ leak, CV bị ảo).
-- GLM fit trên toàn bộ dữ liệu train được dùng cho valid/test.
-- Dự đoán = sigmoid(logit GLM + raw score của booster).
-"""
 from __future__ import annotations
 
 import numpy as np

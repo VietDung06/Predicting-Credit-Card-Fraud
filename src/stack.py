@@ -1,17 +1,3 @@
-"""Stacking / hill climbing trên OOF của nhiều model.
-
-Hai phương pháp (chọn bằng --method, mặc định chạy cả hai):
-- logreg: model cấp 2 là Logistic Regression học trên logit của OOF từng model.
-- hill:   hill climbing (thêm dần model vào blend theo rank, cho phép trọng số âm).
-
-Điểm "CV AUC" được tính trung thực: chia OOF thành K fold, học stacker/trọng số
-trên K-1 fold và chấm trên fold còn lại. Không so trực tiếp với điểm in-sample
-của src.blend (grid search trọng số trên toàn bộ OOF).
-
-Dự đoán test của model full refit có thang xác suất hơi khác OOF, nên trước khi
-đưa vào stacker, dự đoán test của từng model được ánh xạ quantile về phân phối OOF
-của chính model đó (--no-quantile-match để tắt).
-"""
 from __future__ import annotations
 
 import argparse
@@ -111,7 +97,7 @@ def hill_climb(
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description="Stacking / hill climbing trên OOF của nhiều model.")
     parser.add_argument("--oof", type=Path, nargs="+", required=True)
     parser.add_argument("--sub", type=Path, nargs="+", required=True)
     parser.add_argument("--method", choices=("logreg", "hill", "both"), default="both")
